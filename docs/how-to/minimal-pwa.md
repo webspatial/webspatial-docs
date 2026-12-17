@@ -69,4 +69,4 @@ See [MDN](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guid
 | 180 × 180 | [iOS app icon](https://developer.apple.com/design/human-interface-guidelines/app-icons#iOS-iPadOS-app-icon-sizes) | iOS "Add to Home Screen" | Not allowed | Not allowed | [HTML `<link>`](https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/ConfiguringWebApplications/ConfiguringWebApplications.html) |
 | 192 × 192 | Standard PWA icon | Small icon on the home screen | Required | Required | Web App Manifest |
 | **512 × 512** | Standard PWA icon | Various launch surfaces, app markets, and similar places | Required | Required | Web App Manifest |
-| **1024 × 1024** | Spatial app icon | [visionOS](https://developer.apple.com/design/human-interface-guidelines/app-icons#visionOS-app-icon-sizes), PICO OS 6 | **Not allowed** | **Not allowed** | Web App Manifest |
+| **1024 × 1024** | Spatial app icon | [visionOS](https://developer.apple.com/design/human-interface-guidelines/app-icons#visionOS-app-icon-sizes) | **Not allowed** | **Not allowed** | Web App Manifest |

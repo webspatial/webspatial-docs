@@ -23,7 +23,7 @@ It automatically packages the app, launches the simulator, pushes the app bundle
 
 ## When Not to Use
 
-- When you want to run on a [spatial computing](../../concepts/spatial-computing.md) platform that includes [WebSpatial Runtime](../../concepts/webspatial-app.md#webspatial-runtime) and supports running a [WebSpatial App](../../concepts/webspatial-app.md) directly by URL, such as [PICO OS 6](https://developer.picoxr.com/document/web/web-app/).
+- When you want to run on a [spatial computing](../../concepts/spatial-computing.md) platform that includes [WebSpatial Runtime](../../concepts/webspatial-app.md#webspatial-runtime) and supports running a [WebSpatial App](../../concepts/webspatial-app.md) directly by URL.
 - When you need to [test on a real device](./build.md) or [distribute the app widely](./publish.md).
 
 ## Syntax

@@ -24,7 +24,7 @@ visionOS 测试设备需要[事先在 Apple 开发者账号控制台和 Xcode �
 
 ## 不适用场景 {#when-not-to-use}
 
-- 要在内置了 [WebSpatial Runtime](../../concepts/webspatial-app.md#webspatial-runtime)、支持直接用 URL 运行 [WebSpatial App](../../concepts/webspatial-app.md) 的[空间计算](../../concepts/spatial-computing.md)平台上运行，比如 [PICO OS 6](https://developer.picoxr.com/document/web/web-app/)。
+- 要在内置了 [WebSpatial Runtime](../../concepts/webspatial-app.md#webspatial-runtime)、支持直接用 URL 运行 [WebSpatial App](../../concepts/webspatial-app.md) 的[空间计算](../../concepts/spatial-computing.md)平台上运行。
 - 只需要[在模拟器里预览](./run.md)，或要[对外大量分发应用](./publish.md)。
 
 ## 语法 {#syntax}

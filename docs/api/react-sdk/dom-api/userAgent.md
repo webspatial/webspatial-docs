@@ -23,8 +23,6 @@ If the User Agent string matches `\swv\)`, the current Web Runtime is WebView.
 
 If the User Agent string matches `/WSAppShell\/(\S+)/`, the current runtime environment is a [Packaged WebSpatial App](../../../concepts/webspatial-app.md#packaged-webspatial-app) that includes WebSpatial Runtime. If it also matches `"Macintosh"`, the environment is visionOS.
 
-If the User Agent string matches `/PicoWebApp\/(\S+)/`, the current runtime environment is the [Web App Runtime of PICO OS 6](https://developer.picoxr.com/document/web/web-platform/).
-
 ## Read / Write Semantics
 
 Read-only.

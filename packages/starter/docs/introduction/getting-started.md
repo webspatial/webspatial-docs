@@ -39,7 +39,7 @@ WebSpatial is a set of [minimal extensions to HTML/CSS/DOM APIs](https://tpac202
 1. WebSpatial adopts a new ["2D containing 3D"](../concepts/3d-content-containers.md#2d-containing-3d) development paradigm. It is built on the 2D Web ecosystem and HTML/CSS APIs, continuing the 2D mental model and development style developers already know. It only adds [Z-axis APIs for 2D elements](../concepts/spatialized-html-elements.md), plus APIs that [let a local 3D space behave like a 2D element](../concepts/3d-content-containers.md). The [3D development paradigm](../concepts/3d-content-containers.md#3d-engine-api) is confined inside local 3D spaces, and those local 3D renderings are integrated into the overall 2D rendering model. Developers can use 3D capabilities only where needed, instead of rebuilding an entire app as a 3D app and disconnecting from the mainstream 2D ecosystem.
 2. WebSpatial only makes minimal extensions to HTML/CSS/DOM APIs. For [X/Y-axis-related functionality](../concepts/spatialized-html-elements.md), it continues to use existing Web standard APIs, which can be combined with the newly added [Z-axis-related APIs](../api/react-sdk/css-api/back.md).
 3. Inside local 3D spaces, WebSpatial avoids doing [independent rendering](https://tpac2025.webspatial.dev/#webxr-not-enough) with low-level 3D graphics APIs as WebXR does. Instead, it uses a [declarative 3D engine API that combines ECS and HTML](../concepts/3d-content-containers.md#3d-engine-api), so spatial computing platforms can understand this 3D content and [render it together](../concepts/spatial-computing.md#unified-rendering) with content from other apps in the same space.
-4. WebSpatial avoids implementing all content for a [spatial app](../concepts/spatial-computing.md#spatial-app) inside a single webpage the way a [WebXR session](https://developer.picoxr.com/document/web/introduce-webxr-standards/) does. Instead, it preserves standard Web development patterns such as multi-page sites, hyperlinks, and PWAs, and uses the [Web App Manifest](../concepts/webspatial-app.md#web-app) and ["open links in a new window"](../concepts/spatial-scenes.md#new-scenes) to provide spatial app and [spatial container](../concepts/spatial-scenes.md) capabilities.
+4. WebSpatial avoids implementing all content for a [spatial app](../concepts/spatial-computing.md#spatial-app) inside a single webpage the way a [WebXR session](https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API) does. Instead, it preserves standard Web development patterns such as multi-page sites, hyperlinks, and PWAs, and uses the [Web App Manifest](../concepts/webspatial-app.md#web-app) and ["open links in a new window"](../concepts/spatial-scenes.md#new-scenes) to provide spatial app and [spatial container](../concepts/spatial-scenes.md) capabilities.
 5. The [SDK](#webspatial-sdk) should keep its [simulated pre-implementation](https://www.w3.org/2001/tag/doc/polyfills/) of the proposed HTML/CSS/DOM APIs moderate, not overly complex or uncontrollable. For that reason, modifying [spatial styles/state](../concepts/spatialized-html-elements.md) and [listening to spatial events](../concepts/natural-interactions.md#spatial-interactions) is only supported in declarative code that follows the [Rules of React](https://react.dev/reference/rules), and [reading spatial styles/state (read-only)](../concepts/spatialized-html-elements.md) is only supported on objects obtained through [Hook APIs](https://react.dev/reference/react/hooks), such as [Refs](https://react.dev/learn/referencing-values-with-refs). Directly selecting DOM objects with imperative code is not supported for these operations.
 6. The [SDK](#webspatial-sdk) should integrate into existing standard Web projects with as little cost as possible, in a way that is [close to one-click installation](#installation), without changing the project's [original development, build, or deployment workflow](#preview), and while aiming to minimize its impact on the site's existing behavior, performance, and debugging experience on desktop/mobile platforms and ordinary browsers.
 7. With WebSpatial APIs and the SDK, building a new [spatial app](../concepts/spatial-computing.md#spatial-app) should feel just like building a normal website. If developers want, the app can still be distributed as a standard website, preserving the Web's original cross-platform capability and its [URL-based usage model](https://tpac2025.webspatial.dev/#instant-apps).
@@ -68,7 +68,6 @@ The [spatial computing](../concepts/spatial-computing.md) platforms currently su
 
 Spatial computing platforms currently working toward WebSpatial Runtime implementations (coming soon, not yet generally available) are:
 
-- ⏳ [PICO OS 6](https://developer.picoxr.com/document/discover/pico-os-6-overview/) (for example, [Project Swan](https://developer.picoxr.com/blog/pico-developer-special-event-2026/) devices): its OS-level [Web App Runtime](https://developer.picoxr.com/zh/document/web/web-app/) includes the [WebSpatial Runtime](../concepts/webspatial-app.md#webspatial-runtime)
 - ⏳ [JSAR Runtime](https://jsar-project.github.io/runtime/) (for example, Rokid glasses)
 - ⏳ [IRIS OS](https://www.irisview.cn/)
 
@@ -102,11 +101,6 @@ pnpm add @webspatial/react-sdk @webspatial/core-sdk
 ### Step 2 (Optional): Builder
 
 For spatial computing platforms that do not have a built-in [WebSpatial Runtime](../concepts/webspatial-app.md#webspatial-runtime), the website must be packaged as a [native app that includes WebSpatial Runtime](../concepts/webspatial-app.md#packaged-webspatial-app). That requires these additional installation steps:
-
-> [!TIP]
-> **PICO OS 6 does not need packaging**
->
-> The [Web App Runtime](https://developer.picoxr.com/document/web/web-app/) in [PICO OS 6](https://developer.picoxr.com/document/discover/pico-os-6-overview/) already includes WebSpatial Runtime and can make the WebSpatial APIs on a website work directly, so packaging is not required and none of the extra installation steps below are needed.
 
 1. Install the packaging tool ([WebSpatial Builder](../concepts/webspatial-app.md#webspatial-builder)) provided by the WebSpatial SDK project in the React project:
 
@@ -243,19 +237,6 @@ vite dev
 # -> Local: http://localhost:5173/
 ```
 
-### Website Mode
-
-For spatial computing platforms with a [built-in WebSpatial Runtime](https://developer.picoxr.com/document/web/web-platform/) (for example, [PICO OS 6](https://developer.picoxr.com/document/discover/pico-os-6-overview/)):
-
-Just visit the current website URL in the PICO Browser on the [official simulator](https://developer.picoxr.com/document/spatial-toolkit/learn-about-pico-emulator/) or on a real PICO OS 6 device, then click the "Run as a standalone app" button in the address bar - the website will run as a [Web App with WebSpatial enabled](https://developer.picoxr.com/document/web/install-free/), and you can see the spatialized UI effects and volumetric 3D content produced by WebSpatial.
-
-> [!TIP]
-> **PICO OS 6 simulator networking**
->
-> When previewing a local URL as a Web App on the PICO OS 6 simulator, the [URL is not required to use HTTPS](https://developer.picoxr.com/document/web/manifest/), and you need to use the default IP address `10.0.2.2`. For example, `http://10.0.2.2:5173/`.
->
-> To access the Vite dev server via `10.0.2.2`, you need to [set `server: { host: true }` in Vite](https://vitejs.dev/config/server-options) so it allows IPs beyond `localhost` or `127.0.0.1`.
-
 ### Packaged App Mode
 
 For spatial computing platforms without a built-in [WebSpatial Runtime](../concepts/webspatial-app.md#webspatial-runtime) (for example, visionOS):
@@ -291,22 +272,12 @@ Whether you run on a simulator or a test device, whether you access the website 
 WebSpatial apps on visionOS are implemented on top of WebView. You can use Safari Web Inspector on macOS to remotely debug the state and Web code inside each WebView instance, just as you would when debugging webpages on iOS devices.
 See Apple's official documentation: [Inspecting iOS and iPadOS](https://developer.apple.com/documentation/safari-developer-tools/inspecting-ios)
 
-For Android-based spatial computing platforms such as PICO OS 6, you can use Chrome DevTools on a computer to remotely debug Web Apps with WebSpatial enabled.
-See Google's official documentation: [Remote debug Android devices](https://developer.chrome.com/docs/devtools/remote-debugging)
-
 ## Distribution
 
 There are two ways to distribute a Web App that includes WebSpatial:
 
-The first is to distribute it as a cross-platform website, spread it through URLs, and get traffic that way. On spatial computing platforms with a built-in WebSpatial Runtime, it can be [accessed on demand by URL](https://tpac2025.webspatial.dev/#instant-apps), used temporarily, or [installed onto a device as a PWA](https://developer.picoxr.com/document/web/installable/).
-
-> [!TIP]
-> **Web Apps on PICO OS 6**
->
-> On [PICO OS 6](https://developer.picoxr.com/document/discover/pico-os-6-overview/) devices, a Web App can also [run independently](https://developer.picoxr.com/document/web/install-free/) outside the browser without being installed, and WebSpatial effects are enabled automatically.
+The first is to distribute it as a cross-platform website, spread it through URLs, and get traffic that way. On spatial computing platforms with a built-in WebSpatial Runtime, it can be [accessed on demand by URL](https://tpac2025.webspatial.dev/#instant-apps), used temporarily, or installed onto a device as a PWA.
 
 The second is app-store distribution, where users discover the app in an app store, install it first, and then use it.
 
 Publishing to the visionOS App Store requires using the [`publish` command](../api/builder/publish.md) from [WebSpatial Builder](../concepts/webspatial-app.md#webspatial-builder) to generate the app bundle and upload it automatically to App Store Connect. This requires some [extra parameters and registration steps](../how-to/app-store-connect.md).
-
-The [PICO app store](https://developer.picoxr.com/document/distribute/) supports publishing a Web App directly by submitting a URL, without packaging and uploading it through WebSpatial Builder first. However, at the current stage, the PICO developer platform does not yet provide self-service Web App submission, so Web Apps must be published to the PICO app store through PICO's business partnership channels.

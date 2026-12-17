@@ -5,13 +5,13 @@ description: '理解空间计算与传统 XR 的区别，以及空间应用、�
 
 # 空间计算 {#spatial-computing}
 
-空间计算是指一种计算设备和操作系统的新能力，是传统 XR 设备和 XR OS（包括[虚拟现实、混合现实或增强现实](https://developer.picoxr.com/document/web/introduce-xr/)）的进一步发展。
+空间计算是指一种计算设备和操作系统的新能力，是传统 XR 设备和 XR OS（包括[虚拟现实、混合现实或增强现实](https://zh.wikipedia.org/wiki/%E5%BB%B6%E5%B1%95%E5%AE%9E%E5%A2%83)）的进一步发展。
 
 传统 XR OS 会持续跟踪空间环境中的物体和用户自身，获得它们的3D位置和姿态数据，软件界面和虚拟数字内容可以利用这些底层数据，跟空间环境做动态结合——比如固定在空间中某个位置，同时始终正面朝向用户，或自动跟随用户的手腕，始终在手腕旁边显示。但传统 XR OS 没有明确软件具体如何跟空间结合，需要各个 XR 应用利用 OS 提供的底层基础数据，自行设计和实现不同的结合方式和效果。
 
 空间计算操作系统（Spatial OS）统一实现了这种软件跟空间的结合，在 OS 内部做大量跟空间结合的计算，把这种空间计算得到的新能力（比如[空间化 UI](../introduction/getting-started.md#webspatial-api)、2D 和 3D 混合共存）提供给[空间应用](#spatial-app)，对这些应用做[统一渲染](#unified-rendering)。
 
-[visionOS](https://developer.apple.com/visionos/) 和 [PICO OS 6](https://developer.picoxr.com/document/discover/pico-os-6-overview/) 都属于这种 Spatial OS。
+[visionOS](https://developer.apple.com/visionos/) 就属于这种 Spatial OS。
 
 ## 统一渲染 {#unified-rendering}
 
