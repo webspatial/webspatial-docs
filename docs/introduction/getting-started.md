@@ -150,7 +150,7 @@ To provide the app information required by a spatial app and the [settings for t
 
 :::tip[Sample files]
 [webspatial-icon-examples.zip](https://webspatial.dev/assets/guide/webspatial-icon-examples.zip) contains icon files and manifest file that already satisfy the PWA requirements.
-You just need to unzip it into a directory on your website that can be publicly accessed via URL, then embed the manifest file's URL in your HTML with `<link rel="manifest" href="/app.webmanifest" />`.
+You just need to unzip it into a directory on your website that can be publicly accessed via URL, then embed the manifest file's URL in your HTML with `<link rel="manifest" href="/manifest.webmanifest" />`.
 :::
 
 :::tip[Already a PWA?]

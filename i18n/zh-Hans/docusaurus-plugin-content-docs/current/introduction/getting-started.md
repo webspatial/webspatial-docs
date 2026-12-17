@@ -150,7 +150,7 @@ createRoot(document.getElementById("root")).render(
 
 :::tip[示例文件]
 [webspatial-icon-examples.zip](https://webspatial.dev/assets/guide/webspatial-icon-examples.zip) 包含已经满足 PWA 要求的图标文件和 manifest 文件。
-只需要把它解压到网站中可以通过 URL 公开访问的目录里，然后在 HTML 中用 `<link rel="manifest" href="/app.webmanifest" />` 嵌入 manifest 文件的 URL。
+只需要把它解压到网站中可以通过 URL 公开访问的目录里，然后在 HTML 中用 `<link rel="manifest" href="/manifest.webmanifest" />` 嵌入 manifest 文件的 URL。
 :::
 
 :::tip[已经是 PWA？]
