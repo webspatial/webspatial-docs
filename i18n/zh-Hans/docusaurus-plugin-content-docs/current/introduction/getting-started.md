@@ -211,7 +211,7 @@ webspatial-builder run --base="http://localhost:5173/"
 
 ## 调试 {#debug}
 
-无论是在模拟器还是在测试设备上运行，无论是直接运行网站的网址，还是用 WebSpatial Builder 把网站打包安装后作为独立应用运行，都可以用本地电脑上浏览器的 Dev Tools 远程连接到空间计算环境里的 Web Runtime 上做调试。
+无论是在模拟器还是在测试设备上运行，用 WebSpatial Builder 把网站打包安装成独立应用之后，都可以用本地电脑上浏览器的 Dev Tools 远程连接到空间计算环境里的 Web Runtime 上做调试。
 
 visionOS 里的 WebSpatial 应用是基于 WebView 实现的，可以用 Mac 上 Safari 的 Web Inspector 功能，远程调试每个 WebView 实例里的状态和 web 代码，跟调试 iOS 设备里的网页一样。
 可参考 Apple 官方文档：[Inspecting iOS and iPadOS](https://developer.apple.com/documentation/safari-developer-tools/inspecting-ios)
