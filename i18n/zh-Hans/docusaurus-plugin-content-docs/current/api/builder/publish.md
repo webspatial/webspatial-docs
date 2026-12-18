@@ -24,7 +24,7 @@ description: '把已构建的 Packaged WebSpatial App 上传到 App Store Connec
 
 ## 不适用场景 {#when-not-to-use}
 
-- 要在内置了 [WebSpatial Runtime](../../concepts/webspatial-app.md#webspatial-runtime)、支持直接用 URL 运行 [WebSpatial App](../../concepts/webspatial-app.md) 的[空间计算](../../concepts/spatial-computing.md)平台上运行，比如 [PICO OS 6](https://developer.picoxr.com/document/web/web-app/)。
+- 要在内置了 [WebSpatial Runtime](../../concepts/webspatial-app.md#webspatial-runtime)、支持直接用 URL 运行 [WebSpatial App](../../concepts/webspatial-app.md) 的[空间计算](../../concepts/spatial-computing.md)平台上运行。
 - 只需要[在模拟器里预览](./run.md)或[在个人测试设备上预览](./build.md)。
 
 ## 语法 {#syntax}

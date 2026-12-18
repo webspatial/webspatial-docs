@@ -24,7 +24,7 @@ visionOS test devices must be [registered in advance in the Apple developer acco
 
 ## When Not to Use {#when-not-to-use}
 
-- When you want to run on a [spatial computing](../../concepts/spatial-computing.md) platform that includes [WebSpatial Runtime](../../concepts/webspatial-app.md#webspatial-runtime) and supports running a [WebSpatial App](../../concepts/webspatial-app.md) directly by URL, such as [PICO OS 6](https://developer.picoxr.com/document/web/web-app/).
+- When you want to run on a [spatial computing](../../concepts/spatial-computing.md) platform that includes [WebSpatial Runtime](../../concepts/webspatial-app.md#webspatial-runtime) and supports running a [WebSpatial App](../../concepts/webspatial-app.md) directly by URL.
 - When you only need to [preview in a simulator](./run.md), or when you want to [distribute the app widely](./publish.md).
 
 ## Syntax {#syntax}

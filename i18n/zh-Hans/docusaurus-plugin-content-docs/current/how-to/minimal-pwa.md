@@ -69,4 +69,4 @@ description: '准备 WebSpatial 所需的最小 PWA 配置，包括 manifest、�
 | 180 × 180 | [iOS 应用图标](https://developer.apple.com/design/human-interface-guidelines/app-icons#iOS-iPadOS-app-icon-sizes) | iOS“添加到主屏幕” | 不允许 | 不允许 | [HTML `<link>`](https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/ConfiguringWebApplications/ConfiguringWebApplications.html) |
 | 192 × 192 | 标准 PWA 图标 | 主屏幕的小图标 | 必须 | 必须 | Web App Manifest |
 | **512 × 512** | 标准 PWA 图标 | 各类启动页、应用市场等 | 必须 | 必须 | Web App Manifest |
-| **1024 × 1024** | 空间应用图标 | [visionOS](https://developer.apple.com/design/human-interface-guidelines/app-icons#visionOS-app-icon-sizes), PICO OS 6 | **不允许** | **不允许** | Web App Manifest |
+| **1024 × 1024** | 空间应用图标 | [visionOS](https://developer.apple.com/design/human-interface-guidelines/app-icons#visionOS-app-icon-sizes) | **不允许** | **不允许** | Web App Manifest |

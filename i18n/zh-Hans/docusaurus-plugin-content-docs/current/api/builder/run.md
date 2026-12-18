@@ -23,7 +23,7 @@ description: '在模拟器中启动 Packaged WebSpatial App，用于本地预览
 
 ## 不适用场景 {#when-not-to-use}
 
-- 要在内置了 [WebSpatial Runtime](../../concepts/webspatial-app.md#webspatial-runtime)、支持直接用 URL 运行 [WebSpatial App](../../concepts/webspatial-app.md) 的[空间计算](../../concepts/spatial-computing.md)平台上运行，比如 [PICO OS 6](https://developer.picoxr.com/document/web/web-app/)。
+- 要在内置了 [WebSpatial Runtime](../../concepts/webspatial-app.md#webspatial-runtime)、支持直接用 URL 运行 [WebSpatial App](../../concepts/webspatial-app.md) 的[空间计算](../../concepts/spatial-computing.md)平台上运行。
 - 需要[在真机上测试](./build.md)或要[对外大量分发应用](./publish.md)。
 
 ## 语法 {#syntax}

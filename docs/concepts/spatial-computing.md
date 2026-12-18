@@ -5,13 +5,13 @@ description: 'Learn how spatial computing differs from traditional XR, including
 
 # Spatial Computing
 
-Spatial computing is a new capability of computing devices and operating systems. It is a further evolution of traditional XR devices and XR operating systems, including [virtual reality, mixed reality, and augmented reality](https://developer.picoxr.com/document/web/introduce-xr/).
+Spatial computing is a new capability of computing devices and operating systems. It is a further evolution of traditional XR devices and XR operating systems, including [virtual reality, mixed reality, and augmented reality](https://en.wikipedia.org/wiki/Extended_reality).
 
 Traditional XR operating systems continuously track objects in the surrounding space and the user, obtaining their 3D positions and poses. Software interfaces and virtual digital content can use this low-level data to dynamically integrate with the surrounding space, for example by staying fixed at a location in space while always facing the user, or by following the user's wrist and always appearing beside it. But traditional XR operating systems do not define exactly how software should integrate with space. Each XR app has to use the low-level data provided by the OS and design and implement its own behavior and effects.
 
 A spatial computing operating system (Spatial OS) implements this integration between software and space in a unified way. It performs substantial spatial computation inside the OS, exposes the resulting new capabilities, such as [spatialized UI](../introduction/getting-started.md#webspatial-api) and mixed 2D/3D coexistence, to [spatial apps](#spatial-app), and performs [unified rendering](#unified-rendering) for those apps.
 
-[visionOS](https://developer.apple.com/visionos/) and [PICO OS 6](https://developer.picoxr.com/document/discover/pico-os-6-overview/) are both Spatial OS platforms.
+[visionOS](https://developer.apple.com/visionos/) is one such Spatial OS platform.
 
 ## Unified Rendering
 

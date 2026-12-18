@@ -12,9 +12,9 @@ WebSpatial App 就是对标准 Web App 的增强，这种增强需要在合适�
 这种 Web App 如果在不支持空间计算的平台（比如桌面电脑和手机上的浏览器）里运行，仍然是常规的网页或 PWA，不会有空间计算效果，不受 WebSpatial 影响。
 
 这种 Web App 要作为 WebSpatial App 运行、启用空间计算能力，除了需要操作系统支持空间计算和统一渲染，还需要有包含 WebSpatial Runtime 的运行环境。
-当前各种 Web 浏览器的 UI 都是针对屏幕设备和高效浏览多个 2D 网页而设计的，跟空间应用的 UI（比如透明背景，UI 元素浮起或凸起、分散在空间中）存在冲突，因此这些 Web 浏览器（比如 visionOS 上的 Safari、PICO OS 6 里的默认浏览器）里暂时无法包含 WebSpatial Runtime，会把这种 Web App 作为普通网页来运行。
+当前各种 Web 浏览器的 UI 都是针对屏幕设备和高效浏览多个 2D 网页而设计的，跟空间应用的 UI（比如透明背景，UI 元素浮起或凸起、分散在空间中）存在冲突，因此这些 Web 浏览器（比如 visionOS 上的 Safari）里暂时无法包含 WebSpatial Runtime，会把这种 Web App 作为普通网页来运行。
 
-这种 Web App 如果在 PICO OS 6 里通过 [Web App Runtime](https://developer.picoxr.com/document/web/web-platform/) 在浏览器之外独立运行，或用 [WebSpatial Builder](#webspatial-builder) 打包生成 [Packaged Hybrid App](#packaged-webspatial-app) 在 visionOS 里运行，都会获得有 WebSpatial Runtime 的运行环境，从而成为 WebSpatial App，启用空间计算能力。
+这种 Web App 如果用 [WebSpatial Builder](#webspatial-builder) 打包生成 [Packaged Hybrid App](#packaged-webspatial-app) 在 visionOS 里运行，就会获得有 WebSpatial Runtime 的运行环境，从而成为 WebSpatial App，启用空间计算能力。
 
 WebXR 内容可以「包含」在 WebSpatial App 里，因为 WebSpatial App 就是由标准网页组成的 Web App，网页中可以通过 JS API 启动 WebXR session，接管整个空间，用 WebGL 或 WebGPU 这样的底层 3D 图形 API 渲染 WebXR 内容。但这种空间不是 [Full Space](./spatial-computing.md#spatial-runtime)，不是[统一渲染](./spatial-computing.md#unified-rendering)的，而是 WebXR 代码自己独立负责渲染。WebXR session 一旦启动，WebSpatial App 原有的网页和空间化 UI 都会隐藏，不会同时显示。
 
@@ -38,8 +38,6 @@ Web Runtime 就是指能按照 Web 标准运行 Web App、网页和 HTML/CSS/JS 
 
 visionOS 里的 Safari 和 WKWebView 都是 Web Runtime，用 [WebSpatial Builder](#webspatial-builder) 打包生成的内置 [WebSpatial Runtime](#webspatial-runtime) 的 [Packaged WebSpatial App](#packaged-webspatial-app) 会用 WKWebView 渲染网页和所有 HTML/CSS/JS 代码，因此这些 Hybrid App 也都是 Web Runtime。
 
-PICO OS 6 里内置 [WebSpatial Runtime](#webspatial-runtime) 的 [Web App Runtime](https://developer.picoxr.com/document/web/web-app/) 也是一种 Web Runtime，跟 PICO 浏览器使用[相同的 Chromium 内核](https://developer.picoxr.com/document/web/web-platform/)。
-
 也就是说，WebSpatial Runtime 始终内置在 Web Runtime 内，是这些 Web Runtime 的一部分，因此 [WebSpatial App](./webspatial-app.md) 具备[标准 Web App](#web-app) 的原有能力，继承标准 Web App 的代码和开发方式。
 
 ## WebSpatial Runtime {#webspatial-runtime}
@@ -48,7 +46,7 @@ WebSpatial Runtime 在 [Web Runtime](#web-runtime) 的基础上，额外实现�
 
 WebSpatial Runtime 最终会完全在浏览器引擎中实现。而现阶段为了让拟议中的 WebSpatial 标准能立即可用，在实现中会结合浏览器引擎和 hybrid 技术，必须跟 [WebSpatial SDK](../introduction/getting-started.md#webspatial-sdk) 搭配使用。
 
-有些空间计算操作系统内置了 WebSpatial Runtime（比如 [PICO OS 6](https://developer.picoxr.com/document/web/web-app/)），使用了 WebSpatial SDK 的标准 Web App 可以直接通过 URL 在这些平台上独立运行、启用空间计算能力。
+有些空间计算操作系统正在推进在操作系统层面内置 WebSpatial Runtime。在这些平台上，使用了 WebSpatial SDK 的标准 Web App 将可以直接通过 URL 独立运行、启用空间计算能力。
 
 有些空间计算操作系统不包含 WebSpatial Runtime（比如 visionOS），要在这些平台上启用空间计算能力，使用了 WebSpatial SDK 的标准 Web App 需要用 [WebSpatial Builder](#webspatial-builder) 打包成自带 WebSpatial Runtime 的 [Packaged WebSpatial App](#packaged-webspatial-app)。
 为这些特定平台实现的可以打包在 hybrid app 里的 WebSpatial Runtime，通过独立的 npm 包提供，比如 WebSpatial SDK [为 visionOS 提供的 `@webspatial/platform-visionos` 包](../introduction/getting-started.md#step-2-optional-builder)。
